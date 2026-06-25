@@ -1,0 +1,21 @@
+# ---- OS files ----
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---- Sass ----
+.sass-cache/
+*.css.map
+
+# ---- Node / tooling ----
+node_modules/
+
+# ---- Editor / misc ----
+.vscode/
+*.log
+*.swp
+*~

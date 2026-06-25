@@ -1,0 +1,18 @@
+{
+    "words": [
+        { "word": "clarinet",   "hint": "The instrument Squidward plays (badly) and adores" },
+        { "word": "krabbypatty", "hint": "The secret-formula burger at the Krusty Krab" },
+        { "word": "spongebob",   "hint": "Squidward's relentlessly cheerful sea-sponge neighbour" },
+        { "word": "patrick",     "hint": "The dim pink starfish who lives under a rock" },
+        { "word": "pineapple",   "hint": "The fruit SpongeBob calls home" },
+        { "word": "jellyfish",   "hint": "Wobbly creatures SpongeBob loves to catch in Jellyfish Fields" },
+        { "word": "plankton",    "hint": "The tiny green villain forever after the secret formula" },
+        { "word": "krustykrab",  "hint": "The restaurant where Squidward works the cash register" },
+        { "word": "tentacles",   "hint": "Squidward's last name" },
+        { "word": "bikinibottom","hint": "The undersea town where everyone lives" },
+        { "word": "gary",        "hint": "SpongeBob's pet snail that says 'meow'" },
+        { "word": "sandy",       "hint": "The Texan squirrel scientist in a diving suit" },
+        { "word": "mrkrabs",     "hint": "The money-obsessed crab who owns the restaurant" },
+        { "word": "chum",        "hint": "The unappetizing food Plankton tries to sell" }
+    ]
+}

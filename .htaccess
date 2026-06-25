@@ -1,0 +1,5 @@
+# Serve the custom 404 page for "page not found" errors.
+# Path is from the SERVER ROOT (htdocs). This project is served from /hangman/,
+# so the 404 page is at /hangman/404.html.
+# If you ever host this folder AT the server root, change this to /404.html.
+ErrorDocument 404 /hangman/404.html

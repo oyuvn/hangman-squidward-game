@@ -1,0 +1,334 @@
+@charset "utf-8";
+
+// Pull in the partials (variables + mixins, the normalize reset)
+@use "variables" as *;
+@use "mixins" as *;
+@use "normalize";
+
+// Box-model reset
+html {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: inherit;
+}
+
+// Images never overflow their container (mobile-first safety)
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+// Animations used through the game
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+    0%   { transform: scale(0.6); opacity: 0; }
+    70%  { transform: scale(1.12); }
+    100% { transform: scale(1); opacity: 1; }
+}
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25%      { transform: translateX(-7px); }
+    75%      { transform: translateX(7px); }
+}
+
+// ----------------------------------------------------------------------
+// Base styles below are MOBILE-FIRST (small screens).
+// Larger screens are enhanced in the min-width media queries at the end.
+// ----------------------------------------------------------------------
+
+body {
+    margin: 0;
+    background: $color-paper;
+    color: $color-ink;
+    font-family: $font-body;
+    font-size: map-get($font-sizes, medium);
+    line-height: 1.4;
+}
+
+.wrapper {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 12px;
+}
+
+// Title on a translucent panel
+.page-header {
+    text-align: center;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: $radius;
+    padding: 8px 12px;
+
+    h1 {
+        font-family: $font-display;
+        font-size: map-get($font-sizes, large);
+        color: $color-primary;
+        margin: 0;
+        text-shadow: 2px 2px 0 $color-secondary;
+    }
+    .tagline {
+        margin: 4px 0 0;
+        color: $color-ink;
+        font-style: italic;
+        font-size: map-get($font-sizes, small);
+    }
+}
+
+.game {
+    background: transparent;
+    padding: 0;
+}
+
+// Framed Bikini Bottom scene with Squidward inside it.
+// The image is sized by viewport height so the page fits without scrolling.
+.stage {
+    @include flex-center(row);
+    min-height: 130px;
+    background: url("../images/background.jpg") center / cover no-repeat;
+    border-radius: 12px;
+    border: 3px solid rgba(0, 0, 0, 0.12);
+    overflow: hidden;
+    padding: 8px;
+
+    .stage-image {
+        max-height: 26vh;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35));
+        animation: fadeIn 0.4s ease both;
+    }
+    &.is-wrong .stage-image {
+        animation: shake 0.4s ease;
+    }
+}
+
+// Translucent panel holding the hint, tally, word, and keyboard
+.controls {
+    @include rounded-card($radius);
+    background: rgba(255, 255, 255, 0.82);
+    padding: 12px 14px;
+    margin-top: 10px;
+}
+
+.status {
+    @include flex-center(row, 10px);
+    flex-wrap: wrap;
+    margin: 0 0 10px;
+    font-size: map-get($font-sizes, small);
+
+    .hint span {
+        font-weight: bold;
+        color: $color-primary;
+    }
+    .tally {
+        font-weight: bold;
+
+        #wrong-count {
+            color: $color-bad;
+        }
+    }
+}
+
+// The word shown as blanks that fill in as letters are guessed
+.word {
+    @include flex-center(row, 6px);
+    flex-wrap: wrap;
+    margin: 0 auto 12px;
+    min-height: 36px;
+
+    .letter-slot {
+        width: 26px;
+        border-bottom: 3px solid $color-ink;
+        text-align: center;
+        font-family: $font-display;
+        font-size: map-get($font-sizes, medium);
+        font-weight: bold;
+        text-transform: uppercase;
+
+        &.filled {
+            border-bottom-color: $color-good;
+            animation: pop 0.3s ease both;
+        }
+    }
+}
+
+// On-screen A-Z keyboard
+.keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+
+    .key {
+        @include button-base($color-secondary, $color-ink);
+        width: 30px;
+        height: 36px;
+        border-radius: 6px;
+        font-size: map-get($font-sizes, small);
+        font-weight: bold;
+        text-transform: uppercase;
+
+        &.correct {
+            @include button-base($color-good);
+        }
+        &.wrong {
+            @include button-base($color-bad);
+        }
+    }
+}
+
+.page-footer {
+    text-align: center;
+    margin-top: 10px;
+    font-size: map-get($font-sizes, small);
+    color: $color-muted;
+}
+
+// Win / lose overlay
+.gameover {
+    position: fixed;
+    inset: 0;
+    @include flex-center(row);
+    background: rgba(18, 58, 58, 0.72);
+    animation: fadeIn 0.35s ease both;
+
+    &.is-hidden {
+        display: none;
+    }
+
+    .gameover-card {
+        @include rounded-card(18px);
+        background: $color-card;
+        text-align: center;
+        padding: 22px 24px;
+        width: 90%;
+        max-width: 420px;
+        animation: pop 0.4s ease both;
+    }
+    .result-image {
+        width: 100%;
+        max-width: 300px;
+        max-height: 34vh;
+        height: auto;
+        object-fit: contain;
+    }
+    .result-message {
+        font-family: $font-display;
+        font-size: map-get($font-sizes, large);
+        margin: 10px 0 4px;
+
+        &.win  { color: $color-good; }
+        &.lose { color: $color-bad; }
+    }
+    .result-word span {
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    .btn-play-again {
+        @include button-base($color-primary);
+        margin-top: 14px;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-size: map-get($font-sizes, medium);
+        font-weight: bold;
+    }
+}
+
+// 404 page: centred message + button-style link
+.error-404 {
+    text-align: center;
+
+    .error-image {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        border-radius: 12px;
+        margin-bottom: 12px;
+    }
+    p {
+        margin: 0 0 4px;
+    }
+}
+.btn-back {
+    @include button-base($color-primary);
+    display: inline-block;
+    margin-top: 14px;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-size: map-get($font-sizes, medium);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+// Utility: warning notice (used by the noscript fallback)
+.warning {
+    background-color: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 12px 16px;
+}
+
+// ----------------------------------------------------------------------
+// TABLET — 550px and up
+// ----------------------------------------------------------------------
+@media (min-width: 550px) {
+    .wrapper { padding: 18px; }
+
+    .page-header {
+        margin-bottom: 14px;
+        h1 { font-size: 2rem; }
+        .tagline { font-size: map-get($font-sizes, medium); }
+    }
+
+    .stage {
+        min-height: 180px;
+        .stage-image { max-height: 30vh; }
+    }
+
+    .status { gap: 16px; font-size: map-get($font-sizes, medium); }
+
+    .word {
+        gap: 8px;
+        .letter-slot { width: 30px; font-size: map-get($font-sizes, large); }
+    }
+
+    .keyboard {
+        gap: 7px;
+        .key { width: 38px; height: 42px; border-radius: 8px; font-size: map-get($font-sizes, medium); }
+    }
+}
+
+// ----------------------------------------------------------------------
+// DESKTOP — 800px and up
+// ----------------------------------------------------------------------
+@media (min-width: 800px) {
+    .wrapper { padding: 24px; }
+
+    .page-header {
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        h1 { font-size: map-get($font-sizes, huge); }
+    }
+
+    .stage {
+        min-height: 200px;
+        padding: 12px;
+        .stage-image { max-height: 34vh; }
+    }
+
+    .controls { padding: 16px 20px; margin-top: 14px; }
+
+    .word {
+        margin: 0 auto 18px;
+        .letter-slot { width: 34px; border-bottom-width: 4px; }
+    }
+
+    .keyboard {
+        gap: 8px;
+        .key { width: 42px; height: 46px; }
+    }
+}

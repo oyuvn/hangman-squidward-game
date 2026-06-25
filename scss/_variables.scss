@@ -1,0 +1,27 @@
+// SASS variables — central palette and type settings for the Squidward theme
+
+// Colours (Bikini Bottom underwater feel)
+$color-ink:        #123a3a;   // main text
+$color-paper:      #e6f7fb;   // page fallback background
+$color-card:       #ffffff;   // popup card background
+$color-primary:    #2bb3a3;   // Squidward teal (headings, accents)
+$color-secondary:  #f4a259;   // coral accent / keyboard keys
+$color-good:       #2e8b57;   // correct guess
+$color-bad:        #c0392b;   // wrong guess
+$color-muted:      #9bb7bd;   // faded / footer text
+
+// Type
+$font-body:   'Trebuchet MS', 'Segoe UI', Helvetica, Arial, sans-serif;
+$font-display:'Georgia', 'Times New Roman', serif;
+
+// Layout
+$radius:    14px;
+$max-width: 720px;
+
+// SASS map of standard font sizes, read with map-get()
+$font-sizes: (
+    small:  0.9rem,
+    medium: 1.1rem,
+    large:  1.6rem,
+    huge:   2.4rem
+);

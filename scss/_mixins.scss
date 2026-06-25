@@ -1,0 +1,39 @@
+// SASS mixins — reusable, parameterized groups of styles
+
+// Card surface: rounded corners + soft shadow + subtle border
+@mixin rounded-card($radius: 14px, $shadow-blur: 18px, $border-color: rgba(0,0,0,0.08)) {
+    border-radius: $radius;
+    box-shadow: 0 6px $shadow-blur rgba(0, 0, 0, 0.18);
+    border: 1px solid $border-color;
+}
+
+// Flexbox centering helper
+@mixin flex-center($direction: row, $gap: 0) {
+    display: flex;
+    flex-direction: $direction;
+    align-items: center;
+    justify-content: center;
+    gap: $gap;
+}
+
+// Button base — pass the background (and optional text) colour for each variant
+@mixin button-base($bg, $fg: #fff) {
+    background-color: $bg;
+    color: $fg;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+
+    &:hover:not(:disabled) {
+        transform: translateY(-2px);
+    }
+    &:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+    }
+    &:focus-visible {
+        outline: 3px solid rgba(0, 0, 0, 0.5);
+        outline-offset: 2px;
+    }
+}
